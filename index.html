@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlipImage — 2x2 CSS Transform Grid</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <h1>FlipImage</h1>
+        <p class="subtitle">
+          Flip each tile vertically or horizontally with the adjacent arrow buttons.
+        </p>
+      </header>
+
+      <form id="url-form" class="url-controls" novalidate>
+        <label for="image-url-input" class="url-label">Image URL or local file</label>
+        <div class="controls-row">
+          <input
+            id="image-url-input"
+            name="imageUrl"
+            type="url"
+            inputmode="url"
+            autocomplete="off"
+            placeholder="https://example.com/image.png"
+          />
+          <button id="display-btn" class="btn btn-primary" type="submit">Display</button>
+          <button id="upload-btn" class="btn btn-secondary" type="button">Upload</button>
+          <button id="reset-btn" class="btn btn-secondary" type="button">Reset</button>
+          <input
+            id="image-file-input"
+            class="visually-hidden"
+            type="file"
+            accept="image/*"
+            tabindex="-1"
+          />
+        </div>
+        <p class="helper-text">
+          Enter an http(s) URL, upload any image file, or drag and drop an image onto the grid.
+        </p>
+        <p id="url-error" class="error-message" role="alert" hidden></p>
+      </form>
+
+      <section id="grid-pane" class="grid-pane" aria-label="2 by 2 image flip grid"></section>
+    </main>
+
+    <!-- Single reusable template cloned 4 times in app.js so markup stays DRY. -->
+    <template id="cell-template">
+      <article class="cell">
+        <div class="cell-stage">
+          <img class="cell-image" src="" alt="" />
+        </div>
+        <div class="cell-controls" role="group">
+          <button class="arrow-btn" type="button" data-action="up" aria-pressed="false">
+            <span aria-hidden="true">&#8593;</span>
+          </button>
+          <button class="arrow-btn" type="button" data-action="down" aria-pressed="false">
+            <span aria-hidden="true">&#8595;</span>
+          </button>
+          <button class="arrow-btn" type="button" data-action="left" aria-pressed="false">
+            <span aria-hidden="true">&#8592;</span>
+          </button>
+          <button class="arrow-btn" type="button" data-action="right" aria-pressed="false">
+            <span aria-hidden="true">&#8594;</span>
+          </button>
+        </div>
+      </article>
+    </template>
+  </body>
+</html>
